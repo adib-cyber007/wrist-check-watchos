@@ -1,0 +1,25 @@
+name: Build Wrist Check
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build watchOS device app
+        run: |
+          xcodebuild -version
+          bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WristCheck-unsigned
+          path: WristCheck-unsigned.ipa
+          retention-days: 1
+          if-no-files-found: error
