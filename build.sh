@@ -9,8 +9,8 @@ mkdir -p "$app"
 xcrun --sdk watchos swiftc -parse-as-library -O -module-name WristCheck \
     -target arm64_32-apple-watchos10.0 -sdk "$sdk" \
     WristCheck.swift -o "$app/WristCheck"
-xcrun lipo -verify_arch arm64_32 "$app/WristCheck"
-xcrun vtool -show-build "$app/WristCheck" | grep -E 'platform WATCHOS$'
+xcrun lipo "$app/WristCheck" -verify_arch arm64_32
+xcrun vtool -show-build "$app/WristCheck" | grep -iE 'platform[[:space:]]+WATCHOS[[:space:]]*$'
 python3 - "$app" "$(xcrun --sdk watchos --show-sdk-version)" <<'PY'
 import pathlib
 import plistlib
